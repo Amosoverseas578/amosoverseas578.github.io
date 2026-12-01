@@ -2,7 +2,7 @@
 
 Sitio personal publicado en **https://manfredojuanignacio08-prog.github.io/**.
 
-Muestra mis proyectos (el Control de Inserción de Trama, EcoSmart, A Punto, Cuentas Claras,
+Muestra mis proyectos (el Control de Inserción de Trama, EcoSmart, A Punto, Saldado,
 Empires of the Jade Dragon, Quantum y el análisis de proyectos), mi recorrido y cómo contactarme.
 Es un sitio estático: HTML, CSS y JavaScript, sin dependencias ni paso de compilación.
 

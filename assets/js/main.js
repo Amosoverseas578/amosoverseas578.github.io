@@ -31,7 +31,7 @@
     const lienzo = document.getElementById('telar');
     const filaTxt = document.getElementById('telar-fila');
     const otro = document.getElementById('telar-otro');
-    const COLS = 40, FILAS = 24;
+    const COLS = 40, FILAS = 24, FLECO = 1.6;                // abajo, los hilos sueltos de la urdimbre
     const arriba = new Uint8Array(COLS * FILAS);           // 1: trama arriba, 0: urdimbre arriba
     const marca = new Uint8Array(COLS * FILAS);            // 1: el dibujo va con trama amarilla (brocado)
     let porHilo = false;                                     // pata de gallo: el color lo da cada hilo
@@ -72,7 +72,8 @@
     function leerPaleta() {
       const cs = getComputedStyle(raiz);
       const v = (n) => cs.getPropertyValue(n).trim();
-      paleta = { u: v('--urdimbre'), g: v('--trama-fondo'), t: v('--trama'), fondo: v('--fondo-telar'), o: '#1d2150', c: v('--crudo') };
+      paleta = { u: v('--urdimbre'), g: v('--trama-fondo'), t: v('--trama'), fondo: v('--fondo-telar'), o: v('--hilo-oscuro'), c: v('--crudo') };
+      paleta.oscuro = esOscuro();
       sprites.clear();
     }
     // mezcla con negro para el hilo que queda abajo y para los bordes del hilo de arriba
@@ -97,10 +98,10 @@
       const ancho = t * 0.84, margen = (t - ancho) / 2, rad = t * 0.22;
       const abajo = tramaArriba ? paleta[cu] : paleta[ct];
       const encima = tramaArriba ? paleta[ct] : paleta[cu];
-      g.fillStyle = oscurecer(abajo, 0.5);
+      g.fillStyle = oscurecer(abajo, 0.36);
       if (tramaArriba) g.fillRect(margen + t * 0.08, 0, ancho - t * 0.16, t); else g.fillRect(0, margen + t * 0.08, t, ancho - t * 0.16);
       const gr = tramaArriba ? g.createLinearGradient(0, margen, 0, margen + ancho) : g.createLinearGradient(margen, 0, margen + ancho, 0);
-      gr.addColorStop(0, oscurecer(encima, 0.32)); gr.addColorStop(0.45, aclarar(encima, 0.12)); gr.addColorStop(1, oscurecer(encima, 0.38));
+      gr.addColorStop(0, oscurecer(encima, 0.2)); gr.addColorStop(0.42, aclarar(encima, 0.1)); gr.addColorStop(1, oscurecer(encima, 0.24));
       g.fillStyle = gr;
       g.beginPath();
       if (tramaArriba) g.roundRect(0, margen, t, ancho, rad); else g.roundRect(margen, 0, ancho, t, rad);
@@ -109,9 +110,21 @@
       return sp;
     }
     function x(c) { return Math.round(c * s); }
+    // largo de cada hilo suelto del fleco: parejo pero no idéntico
+    const largoFleco = (c) => 0.62 + 0.38 * ((Math.sin(c * 12.9898) * 43758.5453) % 1 + 1) % 1;
     function dibujar(lanzadera) {
       if (!ctx) return;
-      const W = lienzo.width, H = lienzo.height;
+      const W = lienzo.width, H = x(FILAS);
+      ctx.clearRect(0, 0, W, lienzo.height);
+      // el fleco: la urdimbre que sobra abajo de la tela
+      ctx.lineCap = 'round';
+      for (let c = 0; c < COLS; c++) {
+        const cx = x(c) + s / 2;
+        ctx.strokeStyle = oscurecer(paleta[colorUrd(c)], 0.06); ctx.lineWidth = s * 0.42;
+        ctx.beginPath(); ctx.moveTo(cx, H - s * 0.5); ctx.lineTo(cx + s * 0.08, H + s * FLECO * largoFleco(c) - s * 0.3); ctx.stroke();
+      }
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(0, 0, W, H, s * 0.7); ctx.clip();
       ctx.fillStyle = paleta.fondo; ctx.fillRect(0, 0, W, H);
       const desde = FILAS - tejidas;
       // la urdimbre sola, tensa, donde todavía no pasó la trama
@@ -124,21 +137,30 @@
         const sp = sprite(arriba[r * COLS + c], colorUrd(c), colorTra(r, c));
         ctx.drawImage(sp, x(c), x(r), x(c + 1) - x(c), x(r + 1) - x(r));
       }
+      // la luz: entra de arriba a la izquierda y se apaga hacia la esquina opuesta
+      const brillo = ctx.createRadialGradient(W * 0.2, -H * 0.05, 0, W * 0.2, -H * 0.05, W * 0.95);
+      const k = paleta.oscuro ? 0.13 : 0.3;
+      brillo.addColorStop(0, `rgba(255,249,236,${k})`); brillo.addColorStop(0.55, `rgba(255,249,236,${k * 0.25})`); brillo.addColorStop(1, 'rgba(255,249,236,0)');
+      ctx.fillStyle = brillo; ctx.fillRect(0, 0, W, H);
+      const sombra = ctx.createLinearGradient(0, 0, W, H);
+      sombra.addColorStop(0.45, 'rgba(18,22,36,0)'); sombra.addColorStop(1, `rgba(18,22,36,${paleta.oscuro ? 0.3 : 0.2})`);
+      ctx.fillStyle = sombra; ctx.fillRect(0, 0, W, H);
       if (lanzadera) {          // la lanzadera, cruzando la fila que se está tejiendo
         const { fila, avance, derecha } = lanzadera;
         const pos = derecha ? avance : 1 - avance;
         const y = x(fila) + s * 0.5, lx = pos * W;
         ctx.strokeStyle = paleta.t; ctx.lineWidth = Math.max(1, s * 0.3); ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(derecha ? 0 : W, y); ctx.lineTo(lx, y); ctx.stroke();
-        ctx.fillStyle = aclarar(paleta.t, 0.25);
+        ctx.fillStyle = aclarar(paleta.t, 0.35);
         ctx.beginPath(); ctx.roundRect(lx - s * 1.6, y - s * 0.55, s * 3.2, s * 1.1, s * 0.55); ctx.fill();
       }
+      ctx.restore();
     }
     function medir() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const w = Math.round(lienzo.clientWidth * dpr);
       if (!w) return;
-      lienzo.width = w; lienzo.height = Math.round(w * FILAS / COLS);
+      lienzo.width = w; lienzo.height = Math.round(w * (FILAS + FLECO) / COLS);
       s = w / COLS; ctx = lienzo.getContext('2d'); sprites.clear();
       dibujar();
     }
@@ -166,7 +188,7 @@
     function celda(ev) {
       const rect = lienzo.getBoundingClientRect();
       const c = Math.floor((ev.clientX - rect.left) / rect.width * COLS);
-      const r = Math.floor((ev.clientY - rect.top) / rect.height * FILAS);
+      const r = Math.floor((ev.clientY - rect.top) / rect.height * (FILAS + FLECO));
       return (c >= 0 && c < COLS && r >= 0 && r < FILAS) ? [r, c] : null;
     }
     let pintando = -1;
