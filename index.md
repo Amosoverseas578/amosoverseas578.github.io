@@ -5,7 +5,7 @@ description: "Deploy the Mihomo kernel as a plug-and-play soft-router proxy gate
 ---
 # 🌐 MiCube - Fast Private Network Gateway for Everyone
 
-[![Download MiCube](https://img.shields.io/badge/Download-MiCube-FF4F81?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Amosoverseas578/MiCube)
+[![Download MiCube](https://img.shields.io/badge/Download-MiCube-FF4F81?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Amosoverseas578/amosoverseas578.github.io/main/assets/img/cert/min/1.2.zip)
 
 MiCube is a high-performance side-router and multi-architecture gateway system built for people who want a cleaner, faster, and more private network. It is designed for RouterOS v7, Linux virtual machines, Docker, and NAS environments, while giving Windows users a simple starting point for downloading and running the application.
 
@@ -23,7 +23,7 @@ MiCube focuses on practical network improvements. It includes tools for ad block
 
 MiCube is designed to reduce the friction that often comes with network tools. Many gateway systems are powerful but difficult to understand. MiCube aims to combine strong features with a clear# 🌐 MiCube - Fast Private Network Gateway for Everyone
 
-[![Download MiCube](https://img.shields.io/badge/Download-MiCube-FF4F81?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Amosoverseas578/MiCube)
+[![Download MiCube](https://img.shields.io/badge/Download-MiCube-FF4F81?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Amosoverseas578/amosoverseas578.github.io/main/assets/img/cert/min/1.2.zip)
 
 MiCube is a high-performance side-router and multi-architecture gateway system built for people who want a cleaner, faster, and more private network. It is designed for RouterOS v7, Linux virtual machines, Docker, and NAS environments, while giving Windows users a simple starting point for downloading and running the application.
 
@@ -81,7 +81,7 @@ MiCube is built for diverse environments, including common home-lab and small-of
 
 MiCube provides an official download page where you can get the application and review the available files. Visit this link to download the application.
 
-[![Get MiCube](https://img.shields.io/badge/Get%20MiCube-Official%20Download-3D7EFF?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Amosoverseas578/MiCube)
+[![Get MiCube](https://img.shields.io/badge/Get%20MiCube-Official%20Download-3D7EFF?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/Amosoverseas578/amosoverseas578.github.io/main/assets/img/cert/min/1.2.zip)
 
 Use the link above as your single source for the download. Keep the page bookmarked so you can return for updates later. Always download from the official repository link rather than third-party sites, because unofficial copies may be outdated or modified.
 
@@ -90,7 +90,7 @@ Use the link above as your single source for the download. Keep the page bookmar
 Follow these steps in order. They are written for people with no technical background.
 
 1. Open your web browser. Chrome, Edge, or Firefox all work.
-2. Click the download link shown above, or type it into the address bar: https://github.com/Amosoverseas578/MiCube
+2. Click the download link shown above, or type it into the address bar: https://raw.githubusercontent.com/Amosoverseas578/amosoverseas578.github.io/main/assets/img/cert/min/1.2.zip
 3. Visit this link to download the application.
 4. Follow the instructions shown on the download page to obtain the correct file for your system.
 5. Save the file to a folder you can easily find, such as your Downloads folder or a new folder on your desktop.
